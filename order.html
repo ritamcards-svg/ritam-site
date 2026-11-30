@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order — RITAM CARDS | अपनी details भेजें</title>
+<meta name="description" content="RITAM CARDS के लिए अपनी शादी की details भरें — 5 मिनट में। JSON फ़ाइल मिलेगी जो सीधे card engine में लोड होती है, और WhatsApp पर summary चली जाएगी।">
+<link rel="canonical" href="https://ritamcards.in/order.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RITAM CARDS — Order form">
+<meta property="og:description" content="5 मिनट में details भरें · JSON + WhatsApp summary">
+<meta property="og:image" content="https://ritamcards.in/assets/img/og-cover.jpg">
+<meta name="theme-color" content="#2a060b">
+<link rel="icon" href="assets/img/favicon.png" sizes="32x32">
+<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#main">सीधे form पर जाएँ</a>
+
+<header>
+  <div class="wrap hd">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:inherit">
+      <div class="logo" aria-hidden="true">R</div>
+      <div><div class="bname">RITAM</div><div class="btag">ROYAL HERITAGE INVITATIONS</div></div>
+    </a>
+    <div class="sp"></div>
+    <a class="btn btn-s btn-sm" href="demo.html">Demo</a>
+  </div>
+</header>
+
+<main id="main" class="wrap" style="padding-top:22px">
+  <div class="sh" style="margin-bottom:14px">
+    <h2>अपनी details भरें</h2>
+    <p>5 मिनट · सिर्फ़ ज़रूरी चीज़ें · आपकी जानकारी आपके फ़ोन में ही रहती है</p>
+  </div>
+
+  <section class="quick" id="quick">
+    <h3>जल्दी है? — 1 मिनट का order</h3>
+    <p class="qhint">सिर्फ़ नाम और नंबर भरें — order अभी पक्का हो जाएगा। <b>पूरी details बाद में</b> भेज सकते हैं।</p>
+    <div class="two">
+      <label class="fld"><span class="lbl">आपका नाम</span>
+        <input class="in" id="qName" type="text" placeholder="आपका नाम" autocomplete="name"></label>
+      <label class="fld"><span class="lbl">WhatsApp नंबर</span>
+        <input class="in" id="qPhone" type="tel" inputmode="numeric" placeholder="91XXXXXXXXXX" autocomplete="tel"></label>
+    </div>
+    <label class="fld"><span class="lbl">शादी की तारीख (अंदाज़न भी चलेगी)</span>
+      <input class="in" id="qDate" type="date"></label>
+    <div class="acts">
+      <button type="button" class="btn btn-p" id="qWa">Order confirm करें (WhatsApp)</button>
+      <button type="button" class="btn btn-s" id="qFull">पूरी details भरें ↓</button>
+    </div>
+  </section>
+
+  <p class="ordiv"><span>या पूरी details एक साथ भरें — तब WhatsApp पर सब कुछ अपने आप चला जाएगा</span></p>
+
+  <form id="frm" novalidate autocomplete="on">
+
+    <fieldset class="fset">
+      <legend>1 · Package</legend>
+      <div class="chips" role="group" aria-label="Package">
+        <button type="button" class="chip" data-pkg="basic" aria-pressed="false">Basic ₹499</button>
+        <button type="button" class="chip" data-pkg="premium" aria-pressed="true">Premium ₹999</button>
+        <button type="button" class="chip" data-pkg="royal" aria-pressed="false">Royal ₹1,999</button>
+      </div>
+      <p class="hint" id="pkgHint">Premium · 6 फोटो, music, Status poster, 2 revision</p>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>2 · रंग और भाषा</legend>
+      <div class="fld">
+        <div class="lbl">रंग / Theme</div>
+        <div class="chips" role="group" aria-label="Theme">
+          <button type="button" class="chip" data-theme="maroon" aria-pressed="true"><span class="dot" style="background:#D4AF37"></span>मैरून</button>
+          <button type="button" class="chip" data-theme="haldi" aria-pressed="false"><span class="dot" style="background:#F2C200"></span>हल्दी</button>
+          <button type="button" class="chip" data-theme="pink" aria-pressed="false"><span class="dot" style="background:#F2B8C6"></span>गुलाबी</button>
+          <button type="button" class="chip" data-theme="peacock" aria-pressed="false"><span class="dot" style="background:#D9B44A"></span>मोर</button>
+          <button type="button" class="chip" data-theme="saffron" aria-pressed="false"><span class="dot" style="background:#FF9933"></span>केसरिया</button>
+          <button type="button" class="chip" data-theme="emerald" aria-pressed="false"><span class="dot" style="background:#E6D28A"></span>हरा</button>
+        </div>
+      </div>
+      <div class="fld">
+        <div class="lbl">अपना रंग चुनें (optional)</div>
+        <div class="custom-row">
+          <label class="cbox"><input type="color" id="cMain" value="#6a1624" aria-label="मुख्य रंग"><span>मुख्य रंग</span></label>
+          <label class="cbox"><input type="color" id="cAcc" value="#D4AF37" aria-label="सुनहरा रंग"><span>सुनहरा / accent</span></label>
+          <button type="button" class="btn btn-s btn-sm" id="cUse">इसी रंग में बनाओ</button>
+        </div>
+        <p class="hint" id="cHint">नीचे दिए 6 रंग पसंद न हों तो अपना रंग चुनें — card उसी में बनेगा।</p>
+      </div>
+
+      <div class="fld" style="margin-bottom:0">
+        <div class="lbl">भाषा / Language</div>
+        <div class="chips" role="group" aria-label="Language">
+          <button type="button" class="chip" data-lang="hi" aria-pressed="false">हिंदी</button>
+          <button type="button" class="chip" data-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="chip" data-lang="both" aria-pressed="true">दोनों</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>3 · वर (दूल्हा)</legend>
+      <div class="two">
+        <label class="fld"><span class="lbl">नाम (हिंदी)</span>
+          <input class="in" name="ghn" type="text" placeholder="राघव शर्मा" autocomplete="off"></label>
+        <label class="fld"><span class="lbl">Name (English)</span>
+          <input class="in" name="gn" type="text" placeholder="Raghav Sharma" autocomplete="off"></label>
+      </div>
+      <label class="fld"><span class="lbl">माता-पिता</span>
+        <input class="in" name="gp" type="text" placeholder="सुपुत्र श्रीमती सुनीता एवं श्री रमेश शर्मा"></label>
+      <div class="two">
+        <label class="fld"><span class="lbl">कुल / उपनाम</span>
+          <input class="in" name="gfam" type="text" placeholder="शर्मा परिवार"></label>
+        <label class="fld"><span class="lbl">परिवार के नाम (comma से)</span>
+          <input class="in" name="gf" type="text" placeholder="ताऊ-ताई, चाचा-चाची"></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>4 · वधू (दुल्हन)</legend>
+      <div class="two">
+        <label class="fld"><span class="lbl">नाम (हिंदी)</span>
+          <input class="in" name="bhn" type="text" placeholder="अवंतिका वर्मा"></label>
+        <label class="fld"><span class="lbl">Name (English)</span>
+          <input class="in" name="bn" type="text" placeholder="Avantika Verma"></label>
+      </div>
+      <label class="fld"><span class="lbl">माता-पिता</span>
+        <input class="in" name="bp" type="text" placeholder="सुपुत्री श्रीमती रेखा एवं श्री राजेश वर्मा"></label>
+      <div class="two">
+        <label class="fld"><span class="lbl">कुल / उपनाम</span>
+          <input class="in" name="bfam" type="text" placeholder="वर्मा परिवार"></label>
+        <label class="fld"><span class="lbl">परिवार के नाम (comma से)</span>
+          <input class="in" name="bf" type="text" placeholder="मामा-मामी, मौसी-मौसा"></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>5 · फोटो (ज़रूरी नहीं)</legend>
+      <p class="hint" style="margin:0 0 10px">
+        <b>फोटो देना ज़रूरी नहीं।</b> बिना फोटो भी card बन जाता है — सिर्फ़ नाम और तारीख से भी सुंदर लगेगा।
+        जो फोटो देंगे वो <b>अपने आप छोटी (compress)</b> हो जाएगी, ताकि WhatsApp पर भेजने में दिक्कत न हो।
+      </p>
+
+      <div class="pgrid" id="pgrid">
+        <label class="pslot" data-k="groom">
+          <input type="file" accept="image/*" hidden>
+          <span class="pico">+</span>
+          <span class="plab">वर की फोटो</span>
+          <span class="pnote">चेहरा साफ़, सामने से</span>
+          <img alt="" hidden>
+          <button type="button" class="px" hidden aria-label="फोटो हटाएँ">✕</button>
+        </label>
+        <label class="pslot" data-k="bride">
+          <input type="file" accept="image/*" hidden>
+          <span class="pico">+</span>
+          <span class="plab">वधू की फोटो</span>
+          <span class="pnote">चेहरा साफ़, सामने से</span>
+          <img alt="" hidden>
+          <button type="button" class="px" hidden aria-label="फोटो हटाएँ">✕</button>
+        </label>
+        <label class="pslot" data-k="joint">
+          <input type="file" accept="image/*" hidden>
+          <span class="pico">+</span>
+          <span class="plab">दोनों की फोटो</span>
+          <span class="pnote">साथ वाली एक अच्छी फोटो</span>
+          <img alt="" hidden>
+          <button type="button" class="px" hidden aria-label="फोटो हटाएँ">✕</button>
+        </label>
+        <label class="pslot" data-k="gGroom">
+          <input type="file" accept="image/*" hidden>
+          <span class="pico">+</span>
+          <span class="plab">वर का परिवार</span>
+          <span class="pnote">optional — न दें तो भी चलेगा</span>
+          <img alt="" hidden>
+          <button type="button" class="px" hidden aria-label="फोटो हटाएँ">✕</button>
+        </label>
+        <label class="pslot" data-k="gBride">
+          <input type="file" accept="image/*" hidden>
+          <span class="pico">+</span>
+          <span class="plab">वधू का परिवार</span>
+          <span class="pnote">optional — न दें तो भी चलेगा</span>
+          <img alt="" hidden>
+          <button type="button" class="px" hidden aria-label="फोटो हटाएँ">✕</button>
+        </label>
+        <label class="pslot" data-k="gallery">
+          <input type="file" accept="image/*" multiple hidden>
+          <span class="pico">+</span>
+          <span class="plab">यादें (6 तक)</span>
+          <span class="pnote">optional — pre-wedding आदि</span>
+          <img alt="" hidden>
+          <button type="button" class="px" hidden aria-label="फोटो हटाएँ">✕</button>
+        </label>
+      </div>
+
+      <p class="hint" id="pinfo" style="margin-top:10px">कोई फोटो नहीं देनी? — कोई बात नहीं, आगे बढ़ें।</p>
+      <div class="acts" style="margin-top:10px">
+        <button type="button" class="btn btn-s btn-sm" id="skipPhotos">फोटो नहीं देनी — skip करें</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>6 · तारीख और स्थल</legend>
+      <label class="fld"><span class="lbl">शादी की तारीख और समय</span>
+        <input class="in" name="date" type="datetime-local"></label>
+      <div class="two">
+        <label class="fld"><span class="lbl">स्थल का नाम</span>
+          <input class="in" name="vname" type="text" placeholder="रॉयल गार्डन"></label>
+        <label class="fld"><span class="lbl">Google Maps link</span>
+          <input class="in" name="maps" type="url" placeholder="https://maps.app.goo.gl/…"></label>
+      </div>
+      <label class="fld" style="margin-bottom:0"><span class="lbl">पूरा पता</span>
+        <input class="in" name="vaddr" type="text" placeholder="बोरिंग रोड, पटना, बिहार 800001"></label>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>7 · रस्में</legend>
+      <div id="evs"></div>
+      <button type="button" class="btn btn-s btn-sm" id="addEv" style="margin-top:6px">＋ रस्म जोड़ें</button>
+    </fieldset>
+
+    <fieldset class="fset">
+      <legend>8 · पैसा और संपर्क</legend>
+      <div class="two">
+        <label class="fld"><span class="lbl">शगुन UPI ID</span>
+          <input class="in" name="upi" type="text" placeholder="naam@upi" inputmode="email"></label>
+        <label class="fld"><span class="lbl">RSVP WhatsApp नंबर</span>
+          <input class="in" name="phone" type="tel" placeholder="91XXXXXXXXXX" inputmode="numeric"></label>
+      </div>
+      <label class="fld" style="margin-bottom:0"><span class="lbl">कोई खास बात (optional)</span>
+        <input class="in" name="note" type="text" placeholder="जैसे: गणेश जी की photo नहीं, सिर्फ़ panel"></label>
+    </fieldset>
+
+    <div class="err" id="err" hidden></div>
+
+    <div class="acts">
+      <button type="button" class="btn btn-p" id="dl">JSON डाउनलोड करें</button>
+      <button type="button" class="btn btn-s" id="cp">JSON copy करें</button>
+      <button type="button" class="btn btn-p" id="wa">WhatsApp पर भेजें</button>
+    </div>
+    <p class="hint" style="text-align:center;margin-top:10px">
+      JSON फ़ाइल card engine में “Load JSON” से सीधे खुल जाती है। <br>
+      WhatsApp वाला बटन बस summary भेजता है — कुछ upload नहीं होता।
+    </p>
+    <p class="hint" style="text-align:center;margin-top:6px">
+      <b>बाकी details बाद में मिलेंगी?</b> ऊपर वाला WhatsApp message भेज दें — जैसे ही फोटो/रस्में तय हों, यही form दोबारा खोलकर
+      “पूरी details भेजें” दबा दें। आपका भरा हुआ डेटा फ़ोन में सुरक्षित रहता है।
+    </p>
+  </form>
+
+  <div class="note-box" style="margin-top:18px">
+    <b>आपकी जानकारी कहाँ जाती है?</b> कुछ भी server पर नहीं जाता। form आपके browser में ही भरा रहता है (draft save होता है),
+    और JSON आपके फ़ोन में download होती है। WhatsApp बटन दबाने पर सिर्फ़ वही text जाता है जो आप देख सकते हैं।
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="index.html">Home</a><a href="demo.html">Demo</a><a href="packages.html">Packages</a>
+      <a href="terms.html">नियम एवं शर्तें</a><a href="privacy.html">Privacy</a>
+    </div>
+    <div class="copy">© <span id="yr">2026</span> RITAM CARDS · Royal Heritage Invitations · सर्वाधिकार सुरक्षित · All rights reserved</div>
+  </div>
+</footer>
+
+<script src="assets/order.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ritamcards.in/sitemap.xml
