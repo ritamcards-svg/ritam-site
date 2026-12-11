@@ -1,1 +1,68 @@
+/* RITAM CARDS — site.js (no libraries, ~3KB) */
+(function () {
+  var WA = '918298534951';
+  var THEMES = {
+    maroon:  { bg:'#4A0E17', bg2:'#2a060b', ac:'#D4AF37', hi:'मैरून' },
+    haldi:   { bg:'#1f4a1c', bg2:'#0b2209', ac:'#F2C200', hi:'हल्दी' },
+    pink:    { bg:'#5a1233', bg2:'#25071a', ac:'#F2B8C6', hi:'गुलाबी' },
+    peacock: { bg:'#0b3d4a', bg2:'#041a21', ac:'#D9B44A', hi:'मोर' },
+    saffron: { bg:'#5a2a08', bg2:'#241003', ac:'#FF9933', hi:'केसरिया' },
+    emerald: { bg:'#0e4a3a', bg2:'#04201a', ac:'#E6D28A', hi:'हरा' }
+  };
+  var PKG = {
+    basic:   { price:'₹499',   name:'Basic',   note:'Basic package' },
+    premium: { price:'₹999',   name:'Premium', note:'Premium package' },
+    royal:   { price:'₹1,999', name:'Royal',   note:'Royal package' }
+  };
+  var LANG = { hi:'हिंदी', en:'English', both:'दोनों' };
 
+  var state = { theme:'maroon', lang:'both', pkg:'premium' };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function paint() {
+    var t = THEMES[state.theme];
+    var pv = $('#pv');
+    if (pv) {
+      pv.style.setProperty('--pv-bg', t.bg);
+      pv.style.setProperty('--pv-bg2', t.bg2);
+      pv.style.setProperty('--pv-ac', t.ac);
+    }
+    var p = PKG[state.pkg];
+    var price = $('#pkgPrice'); if (price) price.textContent = p.price;
+    var note = $('#pkgNote'); if (note) note.textContent = '· ' + p.note;
+
+    var msg =
+      'नमस्ते RITAM CARDS 🙏\n' +
+      'मुझे wedding card बनवाना है।\n' +
+      'Package: ' + p.name + ' (' + p.price + ')\n' +
+      'Theme: ' + t.hi + ' · Language: ' + LANG[state.lang] + '\n' +
+      'शादी की तारीख: ______\n' +
+      'कृपया sample और details भेजें।';
+    var waUrl = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    var el2 = $('#orderWa');
+    if (el2) el2.setAttribute('href', 'order.html?pkg=' + state.pkg + '&theme=' + state.theme + '&lang=' + state.lang);
+    var st2 = $('#stickyWa');
+    if (st2) st2.setAttribute('href', 'order.html?pkg=' + state.pkg + '&theme=' + state.theme + '&lang=' + state.lang);
+    var sp = $('#stickyPkg'); if (sp) sp.textContent = p.name + ' ' + p.price;
+    var st = $('.sticky .txt'); if (st) st.innerHTML = '<b>' + p.name + ' ' + p.price + '</b><br>' + t.hi + ' · ' + LANG[state.lang];
+    var wab = $('#stickyWa'); if (wab) wab.textContent = 'आगे बढ़ें';
+
+    $$('.chip[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === state.theme ? 'true' : 'false'); });
+    $$('.chip[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false'); });
+    $$('.chip[data-pkg], .pack[data-pkg]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pkg === state.pkg ? 'true' : 'false'); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-theme],[data-lang],[data-pkg]');
+    if (!b) return;
+    if (b.dataset.theme) state.theme = b.dataset.theme;
+    if (b.dataset.lang) state.lang = b.dataset.lang;
+    if (b.dataset.pkg) state.pkg = b.dataset.pkg;
+    paint();
+  });
+
+  var y = $('#yr'); if (y) y.textContent = new Date().getFullYear();
+  paint();
+})();
