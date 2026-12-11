@@ -1,0 +1,7 @@
+name = "ritam-cards"
+compatibility_date = "2025-09-01"
+
+# static site: saari files root se serve hongi
+[assets]
+directory = "./"
+not_found_handling = "404-page"
