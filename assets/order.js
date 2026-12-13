@@ -461,6 +461,18 @@
   });
   var cu = $('#cUse'); if (cu) cu.addEventListener('click', function () { applyCustomColour(); notify('✔ आपका रंग चुन लिया'); });
 
+  /* home page ke studio se aaya custom rang */
+  try {
+    var cp = new URLSearchParams(location.search);
+    var c1 = cp.get('c1'), c2 = cp.get('c2');
+    if (c1 && /^#[0-9a-f]{6}$/i.test(c1)) {
+      var m1 = $('#cMain'), m2 = $('#cAcc');
+      if (m1) m1.value = c1;
+      if (c2 && /^#[0-9a-f]{6}$/i.test(c2) && m2) m2.value = c2;
+      applyCustomColour();
+    }
+  } catch (e) {}
+
   $('#dl').addEventListener('click', download);
   $('#cp').addEventListener('click', copyJson);
   $('#wa').addEventListener('click', sendWa);
