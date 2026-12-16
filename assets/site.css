@@ -392,3 +392,7 @@ footer{font-size:.86rem}
 .planbody .btn{margin-top:auto;align-self:flex-start}
 .planbadge{position:absolute;top:10px;right:10px;z-index:2;background:var(--ac);color:#2a060b;
   font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* ---- comparison image ---- */
+.cmpimg{width:100%;max-width:760px;margin:0 auto;display:block;border-radius:14px;
+  border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.4)}
