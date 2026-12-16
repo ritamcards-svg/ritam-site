@@ -169,6 +169,11 @@
 
       <div>
         <div class="fld">
+          <div class="lbl" id="lblName">अपना नाम लिखें — card में ऐसा दिखेगा</div>
+          <input class="in" id="sName" type="text" maxlength="46" placeholder="जैसे: राघव एवं अवंतिका" aria-labelledby="lblName">
+        </div>
+
+        <div class="fld">
           <div class="lbl" id="lblTheme">रंग / Theme</div>
           <div class="chips" role="group" aria-labelledby="lblTheme">
             <button class="chip" data-theme="maroon" aria-pressed="true"><span class="dot" style="background:#D4AF37"></span>मैरून</button>
@@ -211,7 +216,7 @@
     </div>
   </section>
 
-  <section class="wrap">
+  <section class="wrap band">
     <div class="sh"><h2>तीन package</h2><p>एक जैसी खूबसूरती, अलग-अलग ज़रूरत</p></div>
     <p style="text-align:center;font-size:.85rem;color:var(--muted);max-width:560px;margin:0 auto 14px">नीचे की कीमत <b style="color:var(--ac)">सिर्फ़ digital card</b> की है। ऑफ़लाइन के लिए print-ready files — Shaadi Kit ₹399</p>
     <div class="packs" role="group" aria-label="Packages">
@@ -303,5 +308,12 @@
 </div>
 
 <script src="assets/site.js" defer></script>
+
+<a class="totop" href="#" id="totop" aria-label="ऊपर जाएँ">&#8593;</a>
+<script>
+(function(){var t=document.getElementById('totop');if(!t)return;
+window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>600)});
+t.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});})();
+</script>
 </body>
 </html>

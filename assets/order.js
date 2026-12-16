@@ -210,6 +210,17 @@
     if (!val('vname')) m.push('स्थल का नाम');
     return m;
   }
+  function consentOk() {
+    var c = $('#agree');
+    if (c && c.checked) return true;
+    var box = $('#err');
+    if (box) {
+      box.hidden = false;
+      box.textContent = 'आगे बढ़ने से पहले नीचे "मैं सहमत हूँ" पर टिक करें।';
+      var c2 = $('#agree'); if (c2) c2.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    return false;
+  }
   function check() {
     var m = missing(), box = $('#err');
     if (m.length) {
@@ -229,7 +240,7 @@
     return 'ritam-' + a + (b ? '-' + b : '') + '.json';
   }
   function download() {
-    if (!check()) return;
+    if (!check() || !consentOk()) return;
     var txt = JSON.stringify(collect(), null, 1);
     var blob = new Blob([txt], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
@@ -240,7 +251,7 @@
     notify('✔ JSON डाउनलोड हो गई — इसे engine में “Load JSON” से खोलें');
   }
   function copyJson() {
-    if (!check()) return;
+    if (!check() || !consentOk()) return;
     var txt = JSON.stringify(collect(), null, 1);
     var done = function () { notify('✔ JSON copy हो गई'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb);
@@ -292,7 +303,7 @@
     return lines.join('\n');
   }
   function sendWa() {
-    if (!check()) return;
+    if (!check() || !consentOk()) return;
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(waText()), '_blank', 'noopener');
   }
 
@@ -379,6 +390,7 @@
   if (qw) qw.addEventListener('click', function () {
     var nm = ($('#qName') && $('#qName').value.trim()) || '';
     var ph = ($('#qPhone') && $('#qPhone').value.trim()) || '';
+    if (!consentOk()) return;
     if (!nm || !ph) {
       var box = $('#err');
       box.hidden = false;

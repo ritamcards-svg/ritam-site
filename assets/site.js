@@ -78,6 +78,25 @@
     paint();
   });
 
+  var nameEl = $('#sName');
+  if (nameEl) {
+    nameEl.addEventListener('input', function () {
+      var v = nameEl.value.trim();
+      var pv = $('#pvName');
+      if (!pv) return;
+      if (!v) { pv.innerHTML = 'राघव<br>एवं अवंतिका'; return; }
+      var parts = v.split(/\s+(?:एवं|evam|and|&)\s+/i);
+      pv.textContent = '';
+      if (parts.length === 2) {
+        pv.appendChild(document.createTextNode(parts[0]));
+        pv.appendChild(document.createElement('br'));
+        pv.appendChild(document.createTextNode('एवं ' + parts[1]));
+      } else {
+        pv.textContent = v;
+      }
+    });
+  }
+
   ['#sC1', '#sC2'].forEach(function (sel) {
     var el = $(sel);
     if (!el) return;

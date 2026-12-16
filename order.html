@@ -60,6 +60,7 @@
 
 <header>
   <div class="wrap hd">
+    <a class="backbtn" href="index.html" aria-label="होम पर वापस जाएँ">&#8592;</a>
     <a href="index.html" style="display:flex;align-items:center;gap:10px;color:inherit">
       <div class="logo" aria-hidden="true">R</div>
       <div><div class="bname">RITAM</div><div class="btag">ROYAL HERITAGE INVITATIONS</div></div>
@@ -273,6 +274,13 @@
 
     <div class="err" id="err" hidden></div>
 
+    <label class="consent" for="agree">
+      <input type="checkbox" id="agree">
+      <span><b>मैं सहमत हूँ।</b> मेरी जानकारी <b>सिर्फ़ मेरे फ़ोन में</b> रहती है — किसी server पर नहीं जाती।
+      Order की JSON फ़ाइल मैं खुद WhatsApp पर भेज सकता/सकती हूँ।
+      मैंने <a href="terms.html">नियम एवं शर्तें</a> और <a href="privacy.html">Privacy</a> पढ़ लीं।</span>
+    </label>
+
     <div class="acts">
       <button type="button" class="btn btn-p" id="dl">JSON डाउनलोड करें</button>
       <button type="button" class="btn btn-s" id="cp">JSON copy करें</button>
@@ -305,5 +313,12 @@
 </footer>
 
 <script src="assets/order.js" defer></script>
+
+<a class="totop" href="#" id="totop" aria-label="ऊपर जाएँ">&#8593;</a>
+<script>
+(function(){var t=document.getElementById('totop');if(!t)return;
+window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>600)});
+t.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});})();
+</script>
 </body>
 </html>
