@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Preview — RITAM CARDS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a060b">
+<link rel="icon" href="assets/img/favicon.png" sizes="32x32">
+<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+.pv-wrap{max-width:520px;margin:0 auto;padding:0 8px}
+.pv-top{position:sticky;top:0;z-index:10;background:rgba(42,6,11,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:10px}
+.pv-top .t{flex:1;font-size:.86rem;color:var(--muted)}
+.pv-img{width:100%;height:auto;display:block;border-radius:0 0 14px 14px}
+.pv-note{text-align:center;font-size:.82rem;color:var(--muted);padding:10px 14px 4px}
+.pv-cta{text-align:center;padding:10px 14px 26px}
+</style>
+</head>
+<body>
+<div class="pv-top">
+  <a class="backbtn" href="demo.html" aria-label="डेमो पर वापस">&#8592;</a>
+  <div class="t" id="title">Card preview</div>
+  <a class="btn btn-p btn-sm" href="https://wa.me/918298534951?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20RITAM%20CARDS%20%F0%9F%99%8F%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AF%E0%A4%B9%20card%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener">यही चाहिए</a>
+</div>
+
+<main class="pv-wrap">
+  <p class="pv-note">यह <b>तस्वीर</b> है — असली card आपको एक <b>link</b> में मिलेगा (रस्में, नक्शा, शगुन QR — सब चलता हुआ)।</p>
+  <img class="pv-img" id="img" alt="Card preview" src="">
+  <div class="pv-cta">
+    <a class="btn btn-p" href="index.html#studio">अपना card बनवाएँ</a>
+    <p style="font-size:.84rem;color:var(--muted);margin-top:10px">₹499 से · 2–3 edits मुफ़्त · 48 घंटे में</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var MAP = {
+    'wedding':        { f:'preview-wedding.webp',        t:'Demo 1 · शादी' },
+    'ganesh':         { f:'preview-ganesh.webp',         t:'Demo 2 · देव उत्सव' },
+    'shiv-parvati':   { f:'preview-shiv-parvati.webp',   t:'Demo 3 · देव उत्सव' },
+    'vishnu-lakshmi': { f:'preview-vishnu-lakshmi.webp', t:'Demo 4 · देव उत्सव' },
+    'ram-sita':       { f:'preview-ram-sita.webp',       t:'Demo 5 · देव उत्सव' },
+    'krishna-rukmini':{ f:'preview-krishna-rukmini.webp',t:'Demo 6 · देव उत्सव' }
+  };
+  var id = (new URLSearchParams(location.search)).get('c') || 'ganesh';
+  var item = MAP[id] || MAP.ganesh;
+  var img = document.getElementById('img');
+  img.src = 'assets/img/' + item.f;
+  img.width = 480;
+  document.getElementById('title').textContent = item.t;
+  document.title = item.t + ' — RITAM CARDS';
+})();
+</script>
+</body>
+</html>
