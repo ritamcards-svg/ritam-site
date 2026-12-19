@@ -396,3 +396,15 @@ footer{font-size:.86rem}
 /* ---- comparison image ---- */
 .cmpimg{width:100%;max-width:760px;margin:0 auto;display:block;border-radius:14px;
   border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+
+/* ---- reviews ---- */
+.revwrap{display:grid;gap:12px;grid-template-columns:1fr;max-width:680px;margin:0 auto}
+@media(min-width:640px){.revwrap{grid-template-columns:1fr 1fr}}
+.rev{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(0,0,0,.22)}
+.rev.empty{grid-column:1/-1;text-align:center;border-style:dashed}
+.revstar{color:var(--ac);letter-spacing:3px;font-size:15px;margin-bottom:6px}
+.revtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.revtop b{color:var(--ac);font-size:.96rem}
+.revtop span{font-size:.78rem;color:var(--muted)}
+.rev p{margin:0 0 8px;font-size:.92rem;line-height:1.65}
+.revmeta{font-size:.76rem;color:var(--muted);opacity:.9}
