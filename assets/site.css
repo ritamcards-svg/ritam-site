@@ -408,3 +408,8 @@ footer{font-size:.86rem}
 .revtop span{font-size:.78rem;color:var(--muted)}
 .rev p{margin:0 0 8px;font-size:.92rem;line-height:1.65}
 .revmeta{font-size:.76rem;color:var(--muted);opacity:.9}
+
+/* ---- coming soon tag ---- */
+.soon-tag{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;background:rgba(212,175,55,.18);
+  border:1px solid var(--ac);color:var(--ac);border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.add.soon{opacity:.72}
