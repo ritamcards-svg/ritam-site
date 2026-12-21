@@ -1,0 +1,15 @@
+# Cloudflare Pages / Workers static assets — security + cache rules
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# client cards: koi search engine index na kare, cache na rakhe
+/c/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: public, max-age=0, must-revalidate
+
+# images/css: 1 hafte cache (speed)
+/assets/*
+  Cache-Control: public, max-age=604800
